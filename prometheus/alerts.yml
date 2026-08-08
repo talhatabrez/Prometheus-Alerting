@@ -1,0 +1,11 @@
+groups:
+  - name: app_alerts
+    rules:
+      - alert: HighErrorRate
+        expr: increase(http_requests_total{status="500"}[1m]) > 0
+        for: 0s
+        labels:
+          severity: critical
+        annotations:
+          summary: "High HTTP 500 error rate detected"
+          description: "Application running on {{ $labels.instance }} is returning 500 server errors."

@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  web-app:
+    build: ./app
+    container_name: web-app
+    ports: 
+      - "5010:5010"
+    command: python app.py
+
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes: 
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    container_name: alertmanager
+    ports: 
+      - "9093:9093"
+    volumes: 
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml
